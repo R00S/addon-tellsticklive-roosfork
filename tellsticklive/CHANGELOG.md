@@ -1,17 +1,15 @@
-## 3.4.2.6.20261129204014
+## 3.4.2.7.20261129205320
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- Letter house codes (arctech code switch, A–P) are a letter list again. A
-  number slider had replaced it, so the form showed 1–16 where the device
-  expects A–P. Every add path uses that step, so all of them are fixed.
-- Adding a device to an entry that sends through a radio frequency
-  transmitter no longer fails. It went down the TellStick Duo path and
-  tried to register the device with a daemon that is not there.
+- Devices added to a radio frequency transmitter now send correctly. The
+  stored model keeps its brand suffix (for example `codeswitch:proove`) and
+  the encoder only understood the bare model, so every command was refused.
+- Same release as 3.4.2.6 otherwise: letter house codes are a letter list
+  again, and devices can be added to a radio frequency entry.
 
 ### After updating
 
-- Nothing to reconfigure. Devices already added keep their codes.
-- Requires Home Assistant 2026.5 or later.
+- Nothing to reconfigure. Requires Home Assistant 2026.5 or later.
