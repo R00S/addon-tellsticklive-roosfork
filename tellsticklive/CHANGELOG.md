@@ -1,24 +1,26 @@
-## 3.5.0.0.20261129231244
+## 3.6.0.0.20261129233404
 
 Dev-channel build from `main`.
 
 ### New
 
-- **TellStick as an RF receiver (experimental).** Every TellStick entry now
-  also exposes a receiver in Home Assistant's Radio frequency subsystem, so
-  other integrations can subscribe to the signals it hears. TellStick
-  hardware and its daemon hand over an already decoded event, so the timings
-  published to the subscriber are rebuilt from the code with this project's
-  own encoder — they describe the signal, they are not a capture of it. A
-  protocol the project cannot encode is not published at all.
+- **Use other RF receivers (experimental).** A radio frequency entry can now
+  listen through receivers Home Assistant already has, not only send through a
+  transmitter. Pick one or more receivers for the entry, and codes heard on
+  them update the devices that entry knows — the same events a TellStick
+  produces, so automations and device triggers work unchanged.
 
-### Fixed
+### Changed behaviour
 
-- Unchanged from 3.4.2.10, and worth repeating: a radio frequency entry sends
-  the full 10-repeat burst again, so a receiver in learn mode accepts it.
+- A received code is matched against your own devices first, with the same
+  encoders that send them, so every protocol this project can transmit is
+  recognised. A code that matches nothing is offered as a new device when it
+  is arctech self-learning or arctech code switch; other codes are ignored.
+- Receiving is experimental: without its own radio, the entry can only listen
+  to what another integration's receiver actually delivers.
 
 ### After updating
 
-- Nothing to reconfigure. A new **RF receiver (experimental)** entity appears
-  on each TellStick device. Nothing in this project uses it yet, and no
-  consumer integration has been tried with it.
+- Nothing to reconfigure. To use a receiver, open the radio frequency entry's
+  **Configure** menu and pick **RF receivers**. This project's own receiver
+  entity is never used as an input, so a send cannot echo back as an event.
