@@ -1,17 +1,16 @@
-## 3.4.2.8.20261129211338
+## 3.4.2.9.20261129222913
 
 Dev-channel build from `main`.
 
-### Fixed
+### Changed behaviour
 
-- Adding a Luxorparts device to an entry that sends through a radio
-  frequency transmitter (or through a Net/ZNet) now sends the pairing
-  signal. That protocol has no learn frame of its own — its receivers
-  learn from the ON code — and the add step asked for a learn frame
-  instead, so a receiver in learn mode heard nothing. The Duo entry was
-  unaffected because it already took the Luxorparts path.
+- Temporary diagnostic logging (level WARNING, prefix `LXDIAG`) for every
+  Luxorparts transmission: the frame the switch builds, the frame a radio
+  frequency entry hands to its transmitter, and the frame that transmitter
+  finally sends. Used to compare the ON burst of a Duo entry with the ON
+  burst of an RF entry byte for byte. No behaviour changes.
 
 ### After updating
 
-- Nothing to reconfigure. Devices already added keep their codes.
-- Requires Home Assistant 2026.5 or later.
+- Nothing to reconfigure. The extra log lines are removed again once the
+  comparison is done.
