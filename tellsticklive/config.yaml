@@ -11,7 +11,7 @@
 # slug: tellsticklive  → same as the old stable slug so HAOS treats each
 #                        new edge build as an update to the already-installed app.
 name: TellStick Local
-version: 3.4.2.11.20261129225114
+version: 3.5.0.0.20261129231244
 slug: tellsticklive
 image: ghcr.io/r00s/tellsticklive/{arch}
 description: >-
