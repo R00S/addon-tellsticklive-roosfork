@@ -1,15 +1,17 @@
-## 3.4.2.7.20261129205320
+## 3.4.2.8.20261129211338
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- Devices added to a radio frequency transmitter now send correctly. The
-  stored model keeps its brand suffix (for example `codeswitch:proove`) and
-  the encoder only understood the bare model, so every command was refused.
-- Same release as 3.4.2.6 otherwise: letter house codes are a letter list
-  again, and devices can be added to a radio frequency entry.
+- Adding a Luxorparts device to an entry that sends through a radio
+  frequency transmitter (or through a Net/ZNet) now sends the pairing
+  signal. That protocol has no learn frame of its own — its receivers
+  learn from the ON code — and the add step asked for a learn frame
+  instead, so a receiver in learn mode heard nothing. The Duo entry was
+  unaffected because it already took the Luxorparts path.
 
 ### After updating
 
-- Nothing to reconfigure. Requires Home Assistant 2026.5 or later.
+- Nothing to reconfigure. Devices already added keep their codes.
+- Requires Home Assistant 2026.5 or later.
