@@ -1,17 +1,25 @@
-## 3.6.0.2.20261130004042
+## 3.6.0.3.20261130011208
 
 Dev-channel build from `main`.
 
+### New
+
+- **Add a receiver-only hub.** **Add hub → Radio frequency device** no longer
+  insists on a transmitter. Pick the receivers a device has, the transmitter,
+  or both: an SDR that only hears can now be added as a hub of its own, and it
+  decodes what it hears into devices just like a TellStick does.
+- **Mirrors need not match their parent.** A mirror may hear through receivers
+  the hub it mirrors has none of, so it can complement what the parent lacks
+  as well as extend its range.
+
 ### Fixed
 
-- **No receivers to pick.** The list in **Configure → RF receivers** was
-  always empty, even with a receiver installed, because it looked for a device
-  class Home Assistant does not store on radio frequency entities. It now asks
-  the Radio frequency building block, so any receiver covering 433.92 MHz OOK
-  is offered — an SDR through SDR RF, for example.
+- **Nothing is sent from a hub without a transmitter.** It now says so in the
+  log instead of failing quietly.
 
 ### After updating
 
-- Open **Settings → Devices & services → TellStick Local → Configure →
-  RF receivers** again: receivers are now listed.
-- Receiving stays experimental.
+- Add the SDR as a hub: **Settings → Devices & services → Add integration →
+  TellStick Local → Radio frequency device**, pick the receiver under
+  **Receivers**, then add devices as usual.
+- Existing hubs and their devices are untouched. Receiving stays experimental.
