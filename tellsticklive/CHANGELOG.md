@@ -1,6 +1,12 @@
-## 3.6.0.5.20261130013522
+## 3.6.0.6.20261130014132
 
 Dev-channel build from `main`.
+
+### Fixed
+
+- **Temporary diagnostics for the receiver path.** Logs each subscription and
+  the first signals a hub hears, so a hub that hears nothing can be traced.
+
 
 ### Fixed
 
