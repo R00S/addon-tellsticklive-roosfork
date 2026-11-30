@@ -1,11 +1,12 @@
-## 3.6.0.9.20261130065553
+## 3.6.0.10.20261130072153
 
 Dev-channel build from `main`.
 
-### New
+### Fixed
 
-- **Diagnostics show the last signal a receiver heard.** Settings → Devices &
-  services → TellStick Local → Download diagnostics now includes
-  `rf_receivers.last_signal`: the raw durations a receiver reported, whether or
-  not they decoded. That is the one thing this app cannot see for itself, so
-  it is also what a report about "it hears my remote but names nothing" needs.
+- **Receivers now decode the frames a real radio hears.** Tested on air (a Duo
+  transmits every protocol, an RTL-SDR hub receives): repeats are decoded one at
+  a time instead of as one long train, the 10 us pulses no receiver resolves are
+  folded into their neighbours (x10, hasta, KP100, Ecosavers), and a decoded
+  frame has to end its transmission, so a doorbell press is no longer reported
+  as an arctech code switch and a risingsun frame is no longer reported as UPM.
