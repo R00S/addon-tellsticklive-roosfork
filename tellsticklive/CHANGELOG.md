@@ -1,15 +1,25 @@
-## 3.6.0.4.20261130012744
+## 3.6.0.5.20261130013522
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- **A hub that could not subscribe to its receiver said nothing.** The failure
-  was logged at debug level, which no one sees, so a hub looked configured
-  while hearing nothing. It is now a visible warning, and a successful start
-  says which receivers the hub is listening on.
+- **A hub that could not subscribe at startup never tried again.** When a
+  receiver's integration loads after the hub (the usual order after a
+  restart), the first subscription failed and the hub stayed deaf for the rest
+  of the session. It now keeps retrying every 10 seconds until the receiver is
+  there, and re-subscribes whenever a receiver reports a signal, so a receiver
+  integration that reloads does not leave the hub on a dead handle.
+
+### Added
+
+- **Receiver state in diagnostics.** Download diagnostics for a hub to see its
+  receivers, which ones are subscribed, how many signals were heard, how many
+  codes decoded and the last decoded code. That separates "not hearing" from
+  "hearing but cannot decode".
 
 ### After updating
 
-- If a hub hears nothing, look for "Could not subscribe to RF receiver" in
-  **Settings → System → Logs**. Receiving stays experimental.
+- Restart Home Assistant once so the new code is loaded, then check
+  **Settings → Devices & services → TellStick Local → [the SDR hub] →
+  Download diagnostics** if a hub still hears nothing.
