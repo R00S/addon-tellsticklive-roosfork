@@ -1,49 +1,39 @@
-## 4.0.0.0.20261130140505
+## 4.0.0.1.20261130150402
 
 Dev-channel build from `main`.
 
-The first stable release since 3.4.2.3. It bundles everything built and
-tested in 3.4.2.x, 3.5.0.x and 3.6.0.x: Luxorparts support, Home
-Assistant's **Radio frequency** platform, and a long list of fixes.
+Adds the protocols Home Assistant has no RF integration for, imports codes from
+files, and fixes two off-by-one repeat counts.
 
 ### New
 
-- **Learn a Luxorparts / Cleverio remote.** Add device → Add by brand (or
-  Add by protocol) → **Luxorparts / Cleverio — learn from a remote**. Press
-  the remote's ON button, then its OFF button. The switch replays exactly
-  what the remote sent, so no pair number, house or unit has to be guessed.
-  A remote with only one button can be added with ON only.
-- **Luxorparts / Cleverio 50969, 50970, 50972 by pair number.** The sockets
-  can also be added from the recorded list, or from the generated list that
-  has not been tried at a receiver.
-- **Radio frequency support (Home Assistant 2026.5+).** A TellStick Duo or
-  an original TellStick Net (v1) now appears as an RF **transmitter**, so
-  integrations such as Novy Cooker Hood or Honeywell String Lights can send
-  through it.
-- **TellStick RF entry.** Add the integration with no TellStick of its own
-  and send this project's devices through an ESPHome CC1101, a Broadlink
-  RM4 Pro or any other 433.92 MHz sender Home Assistant lists.
-- **Hear through receivers in Home Assistant (2026.11+, experimental).**
-  The same entry can listen through RF receivers other integrations expose.
-  Codes heard update its devices, or are offered as new ones.
-- **TellStick as an RF receiver (experimental).** Every TellStick entry can
-  publish what it hears to other integrations.
-- **TellStick Net (v1)** sends every Duo protocol as raw pulse frames
-  (experimental; arctech verified on hardware).
-- **RTL-433 sensors** can be imported from the rtl_433 add-on over MQTT.
-- **Generic RF record/replay** for remotes no protocol can decode.
+- **RF protocol devices** (RF entry only): EV1527 / RT1527, PT2262 / HX2262,
+  Hörmann HSM, Marantec and Pilota Casa, encoded by `rf-protocols`. Add device →
+  Add by protocol → **RF protocol device**. Each device is one switch; the
+  impulse remotes send the same frame for ON and OFF.
+- **Generic RF — import a .sub / RAW code.** Paste a Flipper `.sub` RAW file or
+  a timing list instead of recording: ON/OFF for a switch or light, UP/DOWN/STOP
+  for a cover.
+- **Recording works with an RF receiver.** Generic RF capture now also takes the
+  last signal heard by this entry's receiver (an SDR or ESPHome CC1101), not
+  only rtl_433's log or MQTT.
+- **Unknown signals get a family hint.** Diagnostics' `last_signal` now says
+  whether an unrecognised train looks like EV1527/PT2262 or Pilota Casa.
 
-### Changed behaviour
+### Fixed
 
-- A Luxorparts code heard on air that no device owns is offered as a new
-  device, with **Add to** so a missing OFF button can be added to an
-  existing switch instead of creating a second one.
-- A device added while the entry is set not to enable new entities now
-  appears enabled instead of being hidden.
-- Many fixes for sensors, dimming, mirrors, duplicate devices and Net/ZNet
-  command handling across the 3.4.2.x and 3.6.0.x lines.
+- **Repeat count was one frame off in both directions.** `rf-protocols` counts
+  *additional* sends, this integration counts total frames. Incoming commands
+  sent one frame too many on an RF transmitter; commands sent out to another
+  integration's consumer produced one frame too few.
+- **The RF transmitter advertised the whole 433 band.** It now reports the
+  crystal's real range (433.79–434.05 MHz), so integrations asking for 433.42 MHz
+  (Somfy RTS) are no longer offered a transmitter that would send
+  off-frequency.
+- **Generic RF replay on an RF transmitter** now sends the recorded timings
+  unchanged, instead of rounding them to 10 µs and clamping long gaps.
 
-### After updating
+### Note
 
-Restart Home Assistant. For a Luxorparts remote, use the new learn path:
-press the ON button, then the OFF button, and the switch will send both.
+Somfy RTS, KAKU, Novy and Honeywell String Lights are not added here: their own
+Home Assistant integrations can already send through this hub's RF transmitter.
