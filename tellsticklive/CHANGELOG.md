@@ -1,16 +1,34 @@
-## 3.6.0.7.20261130014919
+## 3.6.0.8.20261130063229
 
 Dev-channel build from `main`.
 
-### Fixed
+### New
 
-- **Codes heard on a radio frequency receiver were decoded and then dropped.**
-  The decoded code was handed to Home Assistant with `hass.add_job()`, which
-  runs a plain function in an executor thread, so every code died with
-  "custom integration 'tellstick_local' calls async_dispatcher_send from a
-  thread other than the event loop" before reaching the event bus or
-  automatic add. Received codes are now scheduled on the event loop, so a
-  receiver hub decodes and reacts like a TellStick does.
+- **A receiver hub now understands every protocol this app can send.** A
+  button or a sensor heard on a radio frequency receiver is decoded for
+  arctech (self-learning, code switch, doorbell), comen, waveman, sartano,
+  yidong, everflourish, upm, fuhaote, x10, brateck, hasta (both variants),
+  ikea, silvanchip (KP100 and Ecosavers) and risingsun. A remote you never
+  added still shows up, and automatic add can create the device.
+- **Temperature and humidity sensors appear through a receiver too.** A
+  fineoffset (Telldus/Nexa) sensor heard on a receiver hub creates the same
+  sensor entities a TellStick creates, including automatic add.
 
-**Note:** 3.6.0.6 was a temporary diagnostic build (extra logging only, no
-behaviour change) and can be skipped.
+### Changed behaviour
+
+- A code that two protocols describe identically (arctech code switch and
+  waveman send the same ON frame) is reported once, under the first name,
+  so one remote cannot auto-add two devices.
+
+### Not yet
+
+- **mandolyn and oregon sensors are not decoded on the receive path.** Their
+  frame layouts live in the TellStick firmware, not in telldus-core, so
+  there is nothing to port from the source this app is built on. They keep
+  working through a TellStick, whose radio decodes them.
+
+### After updating
+
+- Restart Home Assistant. Codes heard on a receiver hub still appear as
+  `Heard on RF receiver ...` at info level, and a sensor that is heard is
+  added when automatic add is on.
