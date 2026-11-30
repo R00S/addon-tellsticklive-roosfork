@@ -1,12 +1,17 @@
-## 3.6.0.10.20261130072153
+## 3.6.0.11.20261130103057
 
 Dev-channel build from `main`.
 
-### Fixed
+### New
 
-- **Receivers now decode the frames a real radio hears.** Tested on air (a Duo
-  transmits every protocol, an RTL-SDR hub receives): repeats are decoded one at
-  a time instead of as one long train, the 10 us pulses no receiver resolves are
-  folded into their neighbours (x10, hasta, KP100, Ecosavers), and a decoded
-  frame has to end its transmission, so a doorbell press is no longer reported
-  as an arctech code switch and a risingsun frame is no longer reported as UPM.
+- **Clear all ignored devices, in one click.** Removing a device ticks "also
+  ignore" by default, so emptying a hub also blacklists every code it had on
+  it and nothing ever shows up there again. Options → **Clear all ignored
+  devices** now drops that whole list in one click, so the next signal is
+  detected again — no restart needed.
+
+### After updating
+
+Restart Home Assistant. If a hub has stopped detecting anything, open it in
+**Settings → Devices & services → TellStick Local → Configure** and choose
+**Clear all ignored devices**.
