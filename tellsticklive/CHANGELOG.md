@@ -1,14 +1,14 @@
-## 3.6.0.19.20261130115446
+## 3.6.0.20.20261130120109
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- **A newly learned switch is not disabled any more.** Learning the second
-  button reloaded the entry, which made Home Assistant disable the entities it
-  had just created. The switch now takes the second code directly.
+- **New switches appear even when the entry is set to not enable new
+  entities.** Home Assistant registers such entities as disabled by the
+  integration, so a learned or newly discovered device was created but never
+  showed up. The switch entity is now claimed as enabled before it is added.
 
 ### After updating
 
-Restart Home Assistant. If a learned Luxorparts switch shows as disabled, enable
-it in its device page (or remove it and learn the remote again).
+Restart Home Assistant. Devices added while the entity was hidden will appear.
