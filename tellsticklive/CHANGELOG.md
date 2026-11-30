@@ -1,31 +1,16 @@
-## 3.6.0.6.20261130014132
+## 3.6.0.7.20261130014919
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- **Temporary diagnostics for the receiver path.** Logs each subscription and
-  the first signals a hub hears, so a hub that hears nothing can be traced.
+- **Codes heard on a radio frequency receiver were decoded and then dropped.**
+  The decoded code was handed to Home Assistant with `hass.add_job()`, which
+  runs a plain function in an executor thread, so every code died with
+  "custom integration 'tellstick_local' calls async_dispatcher_send from a
+  thread other than the event loop" before reaching the event bus or
+  automatic add. Received codes are now scheduled on the event loop, so a
+  receiver hub decodes and reacts like a TellStick does.
 
-
-### Fixed
-
-- **A hub that could not subscribe at startup never tried again.** When a
-  receiver's integration loads after the hub (the usual order after a
-  restart), the first subscription failed and the hub stayed deaf for the rest
-  of the session. It now keeps retrying every 10 seconds until the receiver is
-  there, and re-subscribes whenever a receiver reports a signal, so a receiver
-  integration that reloads does not leave the hub on a dead handle.
-
-### Added
-
-- **Receiver state in diagnostics.** Download diagnostics for a hub to see its
-  receivers, which ones are subscribed, how many signals were heard, how many
-  codes decoded and the last decoded code. That separates "not hearing" from
-  "hearing but cannot decode".
-
-### After updating
-
-- Restart Home Assistant once so the new code is loaded, then check
-  **Settings → Devices & services → TellStick Local → [the SDR hub] →
-  Download diagnostics** if a hub still hears nothing.
+**Note:** 3.6.0.6 was a temporary diagnostic build (extra logging only, no
+behaviour change) and can be skipped.
