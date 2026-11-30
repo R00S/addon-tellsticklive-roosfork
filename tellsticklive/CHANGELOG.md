@@ -1,11 +1,22 @@
-## 3.6.0.14.20261130111230
+## 3.6.0.15.20261130112958
 
 Dev-channel build from `main`.
 
-### Added
+### New
 
-- **Pressing a Luxorparts remote raises a discovery card.** The frame is
-  decoded and offered for adding, with a "which button did you press" choice,
-  instead of being kept for the learn form only. Discovery is used even with
-  automatic add on, because a raw code does not say whether it turns the device
-  on or off — the stored code is replayed exactly as heard.
+- **Learning a Luxorparts remote asks for both buttons.** After the ON code
+  is heard, a second step waits for the OFF button and stores it on the same
+  device, so the switch can send in both directions from the start.
+- **Luxorparts is now a device type inside "Add by brand" and "Add by
+  protocol"** instead of an entry of its own in the Add device menu.
+
+### Fixed
+
+- A learned Luxorparts switch that only had one button could not turn the
+  other way; learning the missing button now rebuilds it with both codes.
+
+### After updating
+
+Restart Home Assistant. An existing learned device missing a button can be
+completed with Add device → by brand/by protocol → Luxorparts → choose it
+under "Add to".
