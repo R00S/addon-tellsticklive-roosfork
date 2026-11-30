@@ -1,25 +1,15 @@
-## 3.6.0.3.20261130011208
+## 3.6.0.4.20261130012744
 
 Dev-channel build from `main`.
 
-### New
-
-- **Add a receiver-only hub.** **Add hub → Radio frequency device** no longer
-  insists on a transmitter. Pick the receivers a device has, the transmitter,
-  or both: an SDR that only hears can now be added as a hub of its own, and it
-  decodes what it hears into devices just like a TellStick does.
-- **Mirrors need not match their parent.** A mirror may hear through receivers
-  the hub it mirrors has none of, so it can complement what the parent lacks
-  as well as extend its range.
-
 ### Fixed
 
-- **Nothing is sent from a hub without a transmitter.** It now says so in the
-  log instead of failing quietly.
+- **A hub that could not subscribe to its receiver said nothing.** The failure
+  was logged at debug level, which no one sees, so a hub looked configured
+  while hearing nothing. It is now a visible warning, and a successful start
+  says which receivers the hub is listening on.
 
 ### After updating
 
-- Add the SDR as a hub: **Settings → Devices & services → Add integration →
-  TellStick Local → Radio frequency device**, pick the receiver under
-  **Receivers**, then add devices as usual.
-- Existing hubs and their devices are untouched. Receiving stays experimental.
+- If a hub hears nothing, look for "Could not subscribe to RF receiver" in
+  **Settings → System → Logs**. Receiving stays experimental.
