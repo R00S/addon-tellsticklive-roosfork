@@ -1,14 +1,14 @@
-## 3.6.0.16.20261130113541
+## 3.6.0.17.20261130114116
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- **Learning on a hub whose receiver is a mirror finds the code.** The
-  receiver belongs to the mirror entry while the devices belong to the hub, so
-  the learn step looked at the wrong one and never heard anything.
+- **A learned Luxorparts device gets the right identity.** The UID was derived
+  before the heard code was stored, so a new device came out as
+  `luxorparts_learned_0` and only its OFF code was usable.
 
 ### After updating
 
-Restart Home Assistant. Learn a Luxorparts remote from the hub entry (Add
-device → by brand/by protocol → Luxorparts); both buttons are asked for.
+Restart Home Assistant, then delete any device named `luxorparts_learned_0`
+and learn the remote again.
