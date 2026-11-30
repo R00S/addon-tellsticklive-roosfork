@@ -1,15 +1,14 @@
-## 3.6.0.18.20261130114842
+## 3.6.0.19.20261130115446
 
 Dev-channel build from `main`.
 
 ### Fixed
 
-- **A deleted learned device no longer blocks its code.** The learned code
-  pairs outlive the device they belonged to, so learning the same remote again
-  was refused as "already added". Only pairs whose device still exists count
-  now.
-- Diagnostics lists the learned pairs and whether each device is still there.
+- **A newly learned switch is not disabled any more.** Learning the second
+  button reloaded the entry, which made Home Assistant disable the entities it
+  had just created. The switch now takes the second code directly.
 
 ### After updating
 
-Restart Home Assistant.
+Restart Home Assistant. If a learned Luxorparts switch shows as disabled, enable
+it in its device page (or remove it and learn the remote again).
