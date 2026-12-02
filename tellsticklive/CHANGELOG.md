@@ -1,19 +1,16 @@
-## 4.0.1.2.20261202101044
+## 4.0.1.3.20261202110649
 
 Dev-channel build from `main`.
 
-Clears the last warnings from the 2026.12 Health dialog.
+Stops a warning when a receive-only hub is used as a mirror.
 
 ### Fixed
 
-- **No more startup warning about the RF receiver.** A receiver that another
-  integration creates during its own startup was reported as a warning while
-  the hub waited for it. The first attempts are now debug-only, and a receiver
-  that is still missing after a minute gets one warning instead of one every
-  ten seconds.
-- **The prototype services no longer log at warning level.** Registering the
-  three `poc_*` services is normal; it now logs at info, so the Health dialog
-  does not count it as a problem.
+- **No more "Mirror raw command failed" warning.** A hub added only as an RF
+  receiver — an SDR, for example — can mirror another hub to extend range,
+  but it has no transmitter. Recorded and replayed RF codes sent to it are
+  now skipped quietly instead of raising an error in the log and the Health
+  dialog. The primary hub and other mirrors still transmit normally.
 
 ### After updating
 
