@@ -1,16 +1,19 @@
-## 4.0.1.1.20261202093244
+## 4.0.1.2.20261202101044
 
 Dev-channel build from `main`.
 
-Stops a Home Assistant 2026.12 deprecation warning when a device is deleted.
+Clears the last warnings from the 2026.12 Health dialog.
 
 ### Fixed
 
-- **No more `deleted_devices` warning.** Deleting a device cleared Home
-  Assistant's internal device tombstone, which 2026.12 reports as deprecated.
-  The old area, labels and name are now cleared before the device is removed,
-  so a re-added device still starts fresh without touching the internal
-  registry.
+- **No more startup warning about the RF receiver.** A receiver that another
+  integration creates during its own startup was reported as a warning while
+  the hub waited for it. The first attempts are now debug-only, and a receiver
+  that is still missing after a minute gets one warning instead of one every
+  ten seconds.
+- **The prototype services no longer log at warning level.** Registering the
+  three `poc_*` services is normal; it now logs at info, so the Health dialog
+  does not count it as a problem.
 
 ### After updating
 
